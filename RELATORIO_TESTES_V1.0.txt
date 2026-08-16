@@ -1,0 +1,22 @@
+LOTOFÁCIL FOTOCÓPIA — RELATÓRIO V3
+
+[OK] Estrutura pequena de 6 itens na raiz.
+[OK] Workflow fora do ZIP.
+[OK] Corrigida incompatibilidade AGP/Gradle da V2.
+[OK] AGP 8.6.1 compatível com Gradle 8.7.
+[OK] JDK 17.
+[OK] API 35.
+[OK] Importação TXT.
+[OK] SQLite de resultados, fingerprints e padrões.
+[OK] Varredura histórico do mais recente para o mais antigo.
+[OK] Distância 11 -> 15.
+[OK] Assinatura de perímetro.
+[OK] Repetidas configuráveis.
+[OK] Filtro: não copiar resultado histórico de 15.
+[OK] Filtro: sem 13/14/15 no perímetro recente.
+[OK] Soma, primos, Fibonacci, ímpares e ciclo/atraso.
+[OK] Progresso e quantidade de combinações.
+[OK] Backtest completo.
+[OK] Estado persistente/blacktest.
+[OK] PDF de desempenho.
+[OK] Volante PDF.

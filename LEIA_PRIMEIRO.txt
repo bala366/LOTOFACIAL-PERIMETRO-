@@ -1,0 +1,53 @@
+LOTOFÁCIL FOTOCÓPIA DE PADRÃO — V3 CORRIGIDA
+
+ESTRUTURA DO ZIP
+Ao extrair, devem aparecer DIRETAMENTE estes 6 itens na raiz:
+
+app/
+blacktest/
+build.gradle.kts
+RELATORIO_TESTES_V1.0.txt
+LEIA_PRIMEIRO.txt
+settings.gradle.kts
+
+NÃO existe pasta extra envolvendo esses itens.
+NÃO existe workflow dentro do ZIP.
+O arquivo .github/workflows/main.yml é criado MANUALMENTE no GitHub depois.
+
+CORREÇÃO DA FALHA DE COMPILAÇÃO
+A versão anterior usava Android Gradle Plugin 8.7.3, que exige Gradle mínimo 8.9.
+O workflow manual estava executando Gradle 8.7 e por isso o GitHub parava em "Limpar projeto".
+
+Nesta V3 o projeto usa:
+- Android Gradle Plugin: 8.6.1
+- Gradle do workflow: 8.7
+- JDK: 17
+- compileSdk/targetSdk: 35
+
+Essa combinação é compatível.
+
+MOTOR — REGRA CORRIGIDA
+1. Importa TXT com todos os concursos da Lotofácil.
+2. A última linha válida é tratada como o concurso mais recente.
+3. Grava os concursos em SQLite.
+4. Estuda do concurso mais recente para o mais antigo.
+5. Cada resultado histórico de 15 dezenas vira um "alvo".
+6. Para esse alvo, olha os concursos anteriores e mede quantos pontos aquele mesmo conjunto faria: 8, 9, 10, 11, 12 etc.
+7. Localiza a distância do 11 até o 15 e grava a distância e a assinatura do perímetro.
+8. Mede quantas vezes 11 aparece dentro do perímetro aprendido.
+9. Aprende padrões normais antes do 15, evitando perímetros já excessivamente quentes.
+10. Aprende também soma, primos, Fibonacci, ímpares, equilíbrio baixo/alto e ciclo/atraso.
+11. O usuário informa quantas dezenas devem repetir do último resultado, por exemplo 9.
+12. O gerador percorre todas as combinações compatíveis com essa quantidade de repetidas.
+13. Nunca aceita candidato que já tenha sido um resultado histórico de 15 pontos.
+14. No perímetro atual, rejeita candidato com 13, 14 ou 15 pontos.
+15. Evita sequência artificialmente quente de 11 pontos.
+16. Compara o perímetro atual do candidato com os perímetros históricos que antecederam resultados de 15.
+17. Soma, primos, Fibonacci, ímpares e ciclo entram na nota estratégica.
+18. Escolhe o candidato mais parecido com o padrão/perímetro aprendido.
+19. Faz backtest do jogo fixo contra todos os concursos.
+20. Gera PDF de desempenho/auditoria e volante em PDF.
+21. SharedPreferences + SQLite preservam o estado para não resetar ao reabrir.
+
+IMPORTANTE
+É uma ferramenta de análise estatística. Não existe método que garanta premiação em loteria.

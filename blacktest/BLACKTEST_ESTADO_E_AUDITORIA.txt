@@ -1,0 +1,15 @@
+BLACKTEST — V3
+
+O aplicativo NÃO depende deste TXT para persistir dados.
+A persistência real é feita internamente por:
+- SQLite: resultados, fingerprints, características e padrões aprendidos.
+- SharedPreferences: TXT escolhido, jogo gerado, repetidas e última auditoria.
+
+Ao fechar e abrir novamente, o app tenta recuperar o TXT e o último jogo.
+O banco não é recriado a cada abertura.
+
+Filtros de segurança estatística do gerador:
+- candidato não pode ser resultado histórico exato de 15 dezenas;
+- candidato não pode ter 13, 14 ou 15 pontos no perímetro recente;
+- candidato excessivamente quente em 11 é penalizado/rejeitado;
+- o padrão atual é comparado aos padrões históricos que antecederam os resultados-alvo.
